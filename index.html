@@ -1,0 +1,1204 @@
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ethics Rx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Fredoka:wght@500;600&family=Shrikhand&family=Comfortaa:wght@500;700&family=Abril+Fatface&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: one centered "case file" column; a chart-style header strip tracks progress through 10 cases. */
+:root{
+  --paper:#fdfaf1;
+  --paper-2:#f4eedc;
+  --ink:#1b2a4e;
+  --muted:#5b5646;
+  --line:#dcd2b8;
+  --navy:#1b2a4e;
+  --navy-soft:#e3e6ed;
+  --maroon:#9a1b1f;
+  --maroon-soft:#f6e3df;
+  --on-accent:#fdfaf1;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#16213d;--paper-2:#1d2a4a;--ink:#f7f1e3;--muted:#c9bfa6;--line:#34446b;
+  --navy:#e9dfc6;--navy-soft:#22335a;--maroon:#e07a84;--maroon-soft:#3a1f26;--on-accent:#16213d;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16213d;--paper-2:#1d2a4a;--ink:#f7f1e3;--muted:#c9bfa6;--line:#34446b;
+  --navy:#e9dfc6;--navy-soft:#22335a;--maroon:#e07a84;--maroon-soft:#3a1f26;--on-accent:#16213d;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-inline:20px;padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+
+/* Masthead */
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:2px solid var(--navy)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:20px;font-weight:600;color:var(--navy);background:none;border:0;padding:0}
+.brand .cross{width:22px;height:22px;background:var(--maroon);
+  clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+
+/* Progress chart strip */
+.tracker{margin-top:16px;display:grid;gap:8px}
+.tracker-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.intro .tracker{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.strip{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.strip button{height:30px;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);
+  font-family:var(--mono);font-size:11px;border-radius:2px;padding:0}
+.strip button.done{background:var(--navy);border-color:var(--navy);color:var(--on-accent)}
+.strip button.current{border:2px solid var(--maroon);color:var(--maroon);background:var(--maroon-soft)}
+
+/* Intro */
+.intro{padding-top:44px;display:grid;gap:20px}
+.intro h1{font-size:clamp(38px,8vw,60px);color:var(--navy)}
+.intro h1 em{font-style:italic;color:var(--maroon)}
+.intro .lede{font-size:18px;max-width:60ch;color:var(--ink)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:8px}
+.how div{border-top:3px solid var(--navy);padding-top:10px}
+.how div:nth-child(2){border-color:var(--maroon)}
+.how p{font-size:14px;color:var(--muted);margin-top:4px}
+.how strong{font-size:15px}
+.info{display:grid;gap:12px;padding-top:24px;border-top:1px solid var(--line);max-width:68ch}
+.info h2,.how-title{font-size:clamp(24px,4.5vw,30px);color:var(--navy)}
+.how-title{padding-top:24px;border-top:1px solid var(--line)}
+.info em{font-style:italic}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:4px}
+.principles div{background:var(--paper-2);border-radius:4px;padding:14px;display:grid;gap:8px;align-content:start}
+.principles p{font-size:14px;color:var(--muted)}
+.reasons{margin:0;padding-left:20px;display:grid;gap:10px}
+.reasons strong{color:var(--maroon)}
+.primary{justify-self:start;background:var(--maroon);color:var(--on-accent);border:0;padding:14px 26px;font-weight:600;border-radius:3px}
+.primary:hover{filter:brightness(1.1)}
+.ghost{background:none;border:1px solid var(--line);color:var(--navy);padding:12px 20px;border-radius:3px;font-weight:500}
+.ghost:hover{border-color:var(--navy)}
+
+/* Case file */
+.case{padding-top:32px;display:grid;gap:22px}
+.case-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--navy);background:var(--navy-soft);padding:4px 10px;border-radius:2px}
+.case h2{font-size:clamp(28px,5.5vw,40px);color:var(--navy)}
+.situation{font-size:17px;max-width:65ch}
+.ask{font-family:var(--display);font-size:22px;color:var(--maroon);border-left:3px solid var(--maroon);padding-left:14px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.choices{grid-template-columns:1fr}}
+.choice{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:18px;
+  display:grid;gap:6px;color:var(--ink);transition:border-color .15s, transform .15s}
+.choice:hover{border-color:var(--navy);transform:translateY(-2px)}
+.choice .letter{font-family:var(--mono);font-size:12px;color:var(--maroon);letter-spacing:.08em}
+.choice strong{font-family:var(--display);font-size:20px;font-weight:600;color:var(--navy)}
+.choice span.desc{font-size:14px;color:var(--muted)}
+
+/* Outcome */
+.picked{background:var(--navy);color:var(--on-accent);padding:16px 18px;border-radius:4px;display:grid;gap:2px}
+.picked .label{color:inherit;opacity:.8}
+.picked strong{font-family:var(--display);font-size:21px}
+.section{display:grid;gap:8px}
+.section h3{font-size:22px;color:var(--navy)}
+.principle{background:var(--maroon-soft);border-radius:4px;padding:18px;display:grid;gap:8px}
+.principle h3{color:var(--maroon)}
+.pill{justify-self:start;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--maroon);color:var(--on-accent);padding:3px 10px;border-radius:999px}
+.ref{border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:8px}
+.ref .cite{font-family:var(--display);font-style:italic;font-size:18px;color:var(--navy)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding-top:6px}
+.placeholder{color:var(--muted);font-style:italic}
+
+/* Summary */
+.summary{padding-top:36px;display:grid;gap:20px}
+.summary h2{font-size:clamp(30px,6vw,44px);color:var(--navy)}
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.tally span{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+  border:1px solid var(--maroon);color:var(--maroon);padding:4px 10px;border-radius:999px}
+.log{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.log .n{font-family:var(--mono);color:var(--maroon);font-size:14px;padding-top:2px}
+.log strong{color:var(--navy)}
+.log p{font-size:14px;color:var(--muted)}
+.fade{animation:fade .35s ease-out both}
+@keyframes fade{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.choice{transition:none}}
+/* Staggered questions */
+.q{opacity:0;animation:qin .6s ease-out forwards;animation-delay:calc(var(--i) * 1.4s);font-family:var(--display);font-size:24px;line-height:1.35;color:var(--navy);max-width:34ch}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.q{animation:none;opacity:1}}
+.questions{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(40px,10vh,90px);text-align:center;padding:24px 0}
+.questions .q{max-width:none;font-size:clamp(28px,5.2vw,46px);line-height:1.25;margin:0 auto}
+/* Thought bubble + hint arrow */
+.thought{position:fixed;right:24px;bottom:64px;z-index:20;width:76px;height:56px;padding:0;background:var(--navy);border:0;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.thought:hover{filter:brightness(1.12)}
+.thought::after,.thought::before{content:"";position:absolute;background:var(--navy);border-radius:50%}
+.thought::after{width:14px;height:14px;right:30px;bottom:-16px}
+.thought::before{width:8px;height:8px;right:18px;bottom:-30px}
+.hint{position:fixed;right:118px;bottom:112px;width:70px;height:70px;color:var(--maroon);pointer-events:none;z-index:21;animation:nudge 1.2s ease-in-out infinite}
+.hint svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.thought{opacity:0;animation:bubblein .6s ease-out 3.4s forwards;color:var(--on-accent);font:700 28px var(--display)}
+@keyframes bubblein{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.thought{animation:none;opacity:1}}
+.em-fun{font-family:Comfortaa,Shrikhand,cursive;font-weight:700;font-size:1.3em;line-height:1.15;color:var(--navy)}
+.wow-burst{width:128px;height:96px;padding:0;border-radius:0;display:grid;place-items:center;font:700 22px Fredoka,system-ui,sans-serif;clip-path:polygon(50% 0%,61% 15%,79% 8%,80% 27%,97% 30%,90% 47%,100% 62%,85% 72%,90% 90%,71% 88%,60% 100%,47% 90%,30% 96%,27% 78%,8% 75%,14% 58%,0% 45%,14% 33%,8% 16%,26% 18%,38% 4%)}
+
+.norway{background:none;border:0;padding:0;cursor:pointer;width:64px;height:92px;flex:0 0 auto}
+.norway svg{width:100%;height:100%;display:block;fill:var(--maroon);transition:fill .2s}
+.norway:hover svg{fill:var(--navy)}
+.norway:focus-visible{outline:3px solid var(--maroon);outline-offset:4px;border-radius:4px}
+#slide{transition:transform 1.3s ease-in,opacity 1.3s ease-in}
+#slide.zoom{transform:scale(14);opacity:0}
+/* Navy slide, redesigned */
+.slide-card{background:#1b2a4e;color:#f7f1e3;border-radius:10px;padding:12px;box-shadow:0 12px 32px rgba(27,42,78,.22)}
+.slide-inner{border:1px solid rgba(247,241,227,.3);border-radius:6px;padding:clamp(36px,7vw,68px) clamp(20px,5vw,52px);text-align:center;font-style:italic;display:grid;gap:clamp(22px,4vw,34px);justify-items:center}
+.slide-rule{width:56px;height:2px;background:rgba(247,241,227,.55)}
+.slide-title{max-width:24ch;margin:0;font-family:Fredoka,system-ui,sans-serif;font-weight:500;font-size:clamp(26px,4.5vw,40px);line-height:1.2}
+.slide-body{max-width:58ch;margin:0;font-size:17px;line-height:1.75;opacity:.92}
+.slide-icons{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,26px);margin-top:4px}
+.slide-icons span{width:92px;height:92px;border-radius:50%;border:1px solid rgba(247,241,227,.4);display:grid;place-items:center}
+.slide-icons svg{width:46px;height:46px;fill:none;stroke:#f7f1e3;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vocab details{border-bottom:1px solid rgba(253,250,241,.35);padding:14px 0}
+.vocab summary{cursor:pointer;font-size:24px;font-weight:600;list-style:none}
+.vocab summary::-webkit-details-marker{display:none}
+.vocab p{margin:12px 0 0;font-size:17px;line-height:1.6}
+.vocab summary,.vocab p{font-family:var(--display)}
+.tword{opacity:0;animation:tin .5s ease-out forwards;animation-delay:calc(var(--i) * .07s)}
+.tq{opacity:0;animation:tin .6s ease-out 5s forwards}
+.flip-card{position:relative;min-height:240px;perspective:1000px;cursor:pointer;outline:none}
+.flip-inner{position:relative;width:100%;min-height:240px;transition:transform .7s;transform-style:preserve-3d}
+.flip-card.on .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:20px;text-align:center;border-radius:4px;font-family:var(--display);font-size:26px;font-weight:600;line-height:1.3}
+.flip-front{background:#fdfaf1;color:#8c1424}
+.flip-back{background:#5e0c18;color:#fdfaf1;transform:rotateY(180deg);font-style:italic;font-weight:400;font-size:18px}
+.flip-card:focus-visible{outline:3px solid #fdfaf1;outline-offset:4px}
+
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.vocab summary{font-size:26px}
+.vocab p{font-size:19px}
+
+
+
+
+
+
+.study{opacity:0;transform:translateY(24px);transition:opacity 1.2s ease-out,transform 1.2s ease-out}
+.study.go{opacity:1;transform:none}
+.clip .write{animation:writein .6s ease-out both;animation-play-state:paused;animation-delay:var(--d)}
+.clip.go .write{animation-play-state:running}
+@keyframes writein{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,6px)}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+
+
+
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <button class="brand" id="home-btn" type="button"><span class="cross" aria-hidden="true"></span>Ethics Rx</button>
+  </header>
+  <main id="view"></main>
+</div>
+
+<script>
+/* =====================================================================
+   EDIT YOUR CASE HERE
+   situation: the case text shown on the first screen
+   question:  the prompt shown above the two choices
+   options:   two choices (A and B). Each has:
+     label, summary      – shown on the choice button
+     outcome             – shown on the next page after the choice
+     principle, principleText – the ethical principle and how it applies
+   source:    the citation shown at the bottom of the first screen
+   ===================================================================== */
+const CASE = {
+  topic: "",
+  title: "Baby K",
+  situation: "A baby, nicknamed Baby K, was born at Fairfax Hospital in Falls Church Virginia with anencephaly. Anencephaly is a condition in which an infant is born without all the vital parts of the brain. Hospital staff provided comforting care such as warmth, nutrients, and hydration but physicians did not want to intervene during respiratory distress since anencephaly almost always proves to be fatal and possibly uncomfortable for the individual. The mother demanded that they provide assisted ventilation during these respiratory arrests.",
+  question: "What would you do?",
+  source: "U.S. Court of Appeals, Fourth Circuit. (1994). In re Baby K. The Federal Reporter, 16, 590–599. PubMed. https://pubmed.ncbi.nlm.nih.gov/11648610/",
+  options: [
+    {
+      label: "Provide life saving care during respiratory arrests in order to keep Baby K alive.",
+      summary: "",
+      outcome: "[Placeholder] What happens to the patient, family and care team after choice A.",
+      principle: "[Placeholder] Principle",
+      principleText: "[Placeholder] Which ethical principle this choice upholds or compromises, and why."
+    },
+    {
+      label: "Continue providing palliative care without intervening during respiratory arrests.",
+      summary: "",
+      outcome: "[Placeholder] What happens to the patient, family and care team after choice B.",
+      principle: "[Placeholder] Principle",
+      principleText: "[Placeholder] Which ethical principle this choice upholds or compromises, and why."
+    }
+  ]
+};
+/* ===================================================================== */
+
+const view = document.getElementById('view');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ph = s => s.startsWith('[Placeholder]') ? `<span class="placeholder">${esc(s)}</span>` : esc(s);
+
+function showCase(){
+  view.innerHTML = `
+  <article class="case fade">
+    <div class="case-head"><span class="label">Case</span><span class="tag">${ph(CASE.topic)}</span></div>
+    <h2>${ph(CASE.title)}</h2>
+    <p class="situation">${esc(CASE.situation)}</p>
+    <p class="ask">${esc(CASE.question)} <span style="font-family:var(--body);font-size:14px;font-style:normal;color:var(--muted);margin-left:8px;white-space:nowrap">Choose an option</span></p>
+    <div class="choices">
+      ${CASE.options.map((o,k)=>`
+        <button class="choice" type="button" data-k="${k}">
+          <span class="letter">OPTION ${k?'B':'A'}</span>
+          <strong>${ph(o.label)}</strong>
+          <span class="desc">${ph(o.summary)}</span>
+        </button>`).join('')}
+    </div>
+    <div class="ref"><span class="label">Source</span><p>${esc(CASE.source)}</p></div>
+  </article>`;
+  view.querySelectorAll('.choice').forEach(b=>b.onclick=()=>showIntro());
+  window.scrollTo({top:0});
+}
+
+let hintTimer = null;
+
+function showIntro(){
+  clearTimeout(hintTimer);
+  view.innerHTML = `
+  <section class="intro fade">
+    <div class="questions">
+      <p class="q" style="--i:0">Have you ever thought about the situations you may run into as a healthcare provider that challenge your own values and beliefs?</p>
+      <p class="q" style="--i:1">What happens when we are forced with the first decision we don’t want to make?</p>
+      <p class="q" style="--i:2">How do you deal with your hand being forced in immediate situations frequently?</p>
+    </div>
+    <div class="nav"><button class="ghost" type="button" id="back">Back</button></div>
+    <button class="thought" type="button" id="thought" aria-label="Next">?</button>
+    <div class="hint" id="hint" hidden>
+      <svg viewBox="0 0 70 70"><path d="M8 8 Q 30 30 50 50"/><path d="M36 52 L50 50 L52 36"/></svg>
+    </div>
+  </section>`;
+  document.getElementById('back').onclick = showCase;
+  document.getElementById('thought').onclick = showNext;
+  const hint = document.getElementById('hint');
+  hintTimer = setTimeout(() => { hint.hidden = false; }, 23400);
+  window.scrollTo({top:0});
+}
+
+function showNext(){
+  clearTimeout(hintTimer);
+  view.innerHTML = `
+  <section class="intro fade">
+    <div class="slide-card">
+      <div class="slide-inner">
+        <span class="slide-rule"></span>
+        <p class="slide-title">As aspiring doctors and medical professionals, we often get caught up in preparing ourselves to be intellectually ready for practicing medicine.</p>
+        <p class="slide-body">Being able to balance personal morality with the responsibilities of being a medical professional is not only extremely important to ensure that the patient is receiving fair and complete medical care, but also so that the medical professional can avoid moral distress as much as possible and continue being satisfied with their profession.</p>
+        <div class="slide-icons"><span><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 20 V100 M40 100 H80 M25 35 H95"/><path d="M25 35 L15 60 M25 35 L35 60 M15 60 Q25 74 35 60 M95 35 L85 60 M95 35 L105 60 M85 60 Q95 74 105 60"/></svg></span><span><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 100 C20 70 10 45 25 30 C40 15 55 25 60 38 C65 25 80 15 95 30 C110 45 100 70 60 100 Z"/></svg></span><span><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 15 V50 Q30 80 60 80 Q90 80 90 50 V15"/><circle cx="30" cy="12" r="4"/><circle cx="90" cy="12" r="4"/><path d="M60 80 V88"/><circle cx="60" cy="98" r="9"/></svg></span><span><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M45 15 H75 V45 H105 V75 H75 V105 H45 V75 H15 V45 H45 Z"/></svg></span></div>
+      </div>
+    </div>
+    <div class="nav"><button class="ghost" type="button" id="back">Back</button><button class="primary" type="button" id="norway-next">Next</button></div>
+  </section>`;
+  document.getElementById('back').onclick = showIntro;
+  document.getElementById('norway-next').onclick = showAfter;
+  window.scrollTo({top:0});
+}
+
+
+function showAfter(){
+  view.innerHTML = `
+  <section class="intro fade">
+    <div style="background:#3d0009;color:#f7f1e3;border-radius:6px;padding:clamp(40px,8vw,72px) 28px;text-align:center;display:grid;gap:30px;justify-items:center;font-family:'Abril Fatface',Georgia,serif">
+      <p style="max-width:22ch;margin:0;font-size:clamp(28px,5vw,44px);line-height:1.2">In a study done in Norway that interviewed around 2000 physicians, <span style="display:block;font-size:1.4em;line-height:1.1;font-style:italic;color:#9ec5ff">over half</span> reported having <span style="display:block;font-size:1.4em;line-height:1.1;font-style:italic;color:#9ec5ff">moral distress due to acting against their conscience</span> in both 2004 and 2021.</p>
+      <div style="display:grid;gap:8px;max-width:60ch;justify-items:center">
+        <span style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8">Source</span>
+        <p style="margin:0;font-size:15px;line-height:1.6;opacity:.9">Miljeteig, I., Førde, R., Rø, K. I., Bååthe, F., &amp; Bringedal, B. H. (2024). Moral distress among physicians in Norway: a longitudinal study. <em>BMJ open</em>, 14(5), e080380.</p>
+      </div>
+    </div>
+    <div class="nav"><button class="ghost" type="button" id="back">Back</button><button class="primary wow-burst" type="button" id="wow" style="background:#3d0009;color:#9ec5ff">Wow!</button></div>
+  </section>`;
+  document.getElementById('back').onclick = showNext;
+  document.getElementById('wow').onclick = zoomWow;
+  window.scrollTo({top:0});
+}
+
+
+function zoomToNorway(){
+  const btn = document.getElementById('norway-next');
+  const slide = document.getElementById('slide');
+  const r = btn.getBoundingClientRect(), sr = slide.getBoundingClientRect();
+  slide.style.transformOrigin = (r.left + r.width/2 - sr.left) + 'px ' + (r.top + r.height/2 - sr.top) + 'px';
+  btn.disabled = true;
+  slide.classList.add('zoom');
+  setTimeout(showAfter, 1300);
+}
+
+
+const VOCAB = [
+  { term: "Personal Morals/Values/Ethics", def: "These are the fundamental beliefs we began to establish from a young age up until the present moment of one’s life. They are the guiding principles that shape an individuals’ identity" },
+  { term: "Protocols/Standards", def: "General rules and obligations set in place for specific situations in order to provide best chances at positive outcome and fairness." },
+  { term: "Moral Distress", def: "Occurs when an individual is not able to act in accordance with their own personal values and beliefs due to some limiting factor (in this case, protocols)" },
+  { term: "Ethical Dilemma", def: "A situation in which a complex decision must be made that will pose a threat to one’s moral values or professional duty." },
+  { term: "Beneficence", def: "Acting in the best interest for the patient." },
+  { term: "Non-maleficence", def: "Abiding to the obligation of doing no harm towards the patient" },
+  { term: "Justice", def: "Practicing in the interest of being fair, morally correct, and unbiased." },
+  { term: "Patient Autonomy", def: "The fundamental right of the patient to make their own independent decisions in regard to their healthcare." }
+];
+
+const THESIS = "As medical professionals, encountering a situation where our personal values and beliefs will be challenged by protocols and obligations is inevitable. Though there is not always a way to avoid encountering these issues, we can learn to deal with them by practicing ethical decision making, setting professional boundaries, and learning emotional coping methods can help us protect our wellbeing and love for the job.";
+
+const NEW_TEXT = "When there is an ethical dilemma at hand with many parties involved all with differing approaches, making the seemingly right choice can be difficult. Referring to a series of organized questions to ask yourself about the situation at hand can provide a clearer, less biased approach to thinking about the situation.";
+const FLIP_LABELS = ["Medical indications", "What does the patient want?", "Quality of life", "Situational factors"];
+
+const CARD_CONTENT = {
+  "Medical indications": {
+    top: "How can medical intervention provide real assistance to this individual?",
+    bullets: [
+      "What is the problem(s) that need to be treated?",
+      "What is the prognosis of these problems?",
+      "What are the goals of medical intervention?",
+      "What are the risks and possible complications from treatment?",
+      "How immediate is this problem? Is it chronic or acute? Time-sensitive?"
+    ]
+  },
+  "What does the patient want?": {
+    top: "Is the patient’s values and wishes being considered as much as possible?",
+    bullets: [
+      "Is the patient competent and in decision making abilities? If not, who is their medical proxy?",
+      "What has the patient said about their preferences?",
+      "Do they know all the benefits and risks fully? Were they competent when this was explained?",
+      "Are there any advanced directives?",
+      "Is the patient willing to cooperate with medical care?"
+    ]
+  },
+  "Quality of life": {
+    top: "How will the treatment change this individual’s quality of life in consideration of their quality of life now?",
+    bullets: [
+      "What are the chances the patient can return to normal life after treatment?",
+      "What will life look like for this patient after treatment? What type of deficits will they face?",
+      "How is the patient’s current quality of life before treatment?",
+      "Are there any existing biases within the medical professional team that may influence whether treatment is administered or not?",
+      "How long will the treatment take in consideration to success rate?"
+    ]
+  },
+  "Situational factors": {
+    top: "What are the other factors outside of the medicine and patient themselves that may influence the decision to be made?",
+    bullets: [
+      "What are the opinions and involvement of family?",
+      "What are the financial factors involved?",
+      "Any religious or spiritual contraindications?",
+      "Are there the available resources?",
+      "What does the law say?",
+      "Any issues regarding confidentiality?",
+      "Are there any conflicts of interest between providers?"
+    ]
+  }
+};
+
+const CARD_PRINCIPLES = {
+  "Medical indications": "Beneficence and non-maleficence",
+  "What does the patient want?": "Respect for patient autonomy",
+  "Quality of life": "Beneficence, non-maleficence, and respect for patient autonomy",
+  "Situational factors": "Justice"
+};
+
+function zoomWow(){
+  const btn = document.getElementById('wow');
+  const r = btn.getBoundingClientRect();
+  const panel = document.createElement('div');
+  panel.id = 'overlay-panel';
+  panel.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;background:#3d0009;border-radius:3px;z-index:100;transition:all 1.2s ease-in;'; panel.style.clipPath = getComputedStyle(btn).clipPath;
+  document.body.appendChild(panel);
+  btn.disabled = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    panel.style.left = '0px'; panel.style.top = '0px';
+    panel.style.width = '100vw'; panel.style.height = '100vh';
+    panel.style.borderRadius = '0';
+    panel.style.clipPath = 'none';
+  }));
+  function renderVocab(){
+    panel.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'vocab';
+    wrap.style.cssText = 'min-height:100vh;max-width:640px;margin:0 auto;padding:48px 24px;color:#fdfaf1;font-family:var(--body)';
+    const title = document.createElement('h2');
+    title.textContent = 'Defining Terms';
+    title.style.cssText = 'margin:0 0 24px;font-family:var(--display);font-weight:600;font-size:clamp(30px,5vw,44px);color:#fdfaf1';
+    wrap.append(title);
+    VOCAB.forEach(v => {
+      const d = document.createElement('details');
+      const sm = document.createElement('summary');
+      sm.textContent = v.term;
+      const p = document.createElement('p');
+      p.textContent = v.def;
+      d.append(sm, p);
+      wrap.append(d);
+    });
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:space-between;gap:12px;margin-top:32px;flex-wrap:wrap';
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = 'Back';
+    back.style.cssText = 'background:none;border:2px solid #fdfaf1;color:#fdfaf1;padding:12px 22px;border-radius:3px;font:600 16px var(--body);cursor:pointer';
+    back.onclick = () => { panel.remove(); showAfter(); };
+    const thesis = document.createElement('button');
+    thesis.type = 'button';
+    thesis.textContent = 'Thesis';
+    thesis.id = 'vocab-thesis';
+    thesis.style.cssText = 'background:#fdfaf1;border:2px solid #fdfaf1;color:#8c1424;padding:12px 22px;border-radius:3px;font:600 16px var(--body);cursor:pointer';
+    thesis.onclick = renderThesis;
+    row.append(back, thesis);
+    wrap.append(row);
+    panel.append(wrap);
+  }
+
+  function openCard(label){
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:200;background:rgba(20,0,4,.6);display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .6s ease-out';
+    const detail = document.createElement('div');
+    detail.style.cssText = 'background:#5e0c18;color:#fdfaf1;width:min(92vw,620px);height:min(82vh,640px);border-radius:6px;padding:32px;display:flex;flex-direction:column;gap:24px;box-shadow:0 20px 60px rgba(0,0,0,.4);transform:scale(.3);transition:transform .8s cubic-bezier(.2,.7,.2,1)';
+    const heading = document.createElement('h3');
+    heading.textContent = label;
+    heading.style.cssText = 'margin:0;font-family:var(--display);font-weight:600;font-size:clamp(24px,4vw,32px);line-height:1.2';
+    const body = document.createElement('div');
+    body.style.cssText = 'flex:1;overflow:auto;font-family:var(--display);font-style:italic;font-size:clamp(18px,2.6vw,22px);line-height:1.6';
+    const info = CARD_CONTENT[label];
+    if (info) {
+      const top = document.createElement('p');
+      top.textContent = info.top;
+      top.style.cssText = 'margin:0 0 20px;font-family:var(--body);font-style:normal;font-weight:700;font-size:clamp(20px,2.8vw,24px);line-height:1.4';
+      const ul = document.createElement('ul');
+      ul.style.cssText = 'margin:0;padding-left:24px;display:grid;gap:12px;list-style:disc';
+      info.bullets.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        ul.append(li);
+      });
+      body.append(top, ul);
+    } else {
+      const ph = document.createElement('p');
+      ph.textContent = '[Placeholder] Text for this card.';
+      ph.style.margin = '0';
+      body.append(ph);
+    }
+    const ret = document.createElement('button');
+    ret.type = 'button';
+    ret.textContent = 'Return to four quadrants';
+    ret.style.cssText = 'align-self:center;background:#fdfaf1;color:#8c1424;border:0;border-radius:3px;padding:14px 26px;font:600 16px var(--body);cursor:pointer';
+    const close = () => {
+      detail.style.transform = 'scale(.3)';
+      overlay.style.opacity = '0';
+      setTimeout(() => overlay.remove(), 800);
+    };
+    ret.onclick = close;
+    detail.append(heading, body, ret);
+    overlay.append(detail);
+    document.body.append(overlay);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      overlay.style.opacity = '1';
+      detail.style.transform = 'scale(1)';
+    }));
+  }
+
+  function renderNewThesisPage(){
+    panel.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'min-height:100vh;max-width:680px;margin:0 auto;padding:22vh 24px 48px;color:#fdfaf1;position:relative;overflow:hidden';
+
+    const textBox = document.createElement('p');
+    textBox.style.cssText = 'margin:0;font-family:var(--display);font-style:italic;font-size:clamp(22px,3.6vw,30px);line-height:1.45;transition:transform 1.5s ease-in-out';
+    const words = NEW_TEXT.split(' ');
+    words.forEach((w, i) => {
+      const sp = document.createElement('span');
+      sp.className = 'tword';
+      sp.style.setProperty('--i', i);
+      sp.textContent = w + ' ';
+      textBox.append(sp);
+    });
+
+    const boxes = document.createElement('div');
+    boxes.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px;opacity:0;transition:opacity 1s ease-out';
+    FLIP_LABELS.forEach(label => {
+      const card = document.createElement('div');
+      card.className = 'flip-card';
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+      const inner = document.createElement('div');
+      inner.className = 'flip-inner';
+      const front = document.createElement('div');
+      front.className = 'flip-face flip-front';
+      front.style.cssText = 'display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px';
+      const title = document.createElement('span');
+      title.textContent = label;
+      const principle = document.createElement('span');
+      principle.textContent = CARD_PRINCIPLES[label] || '';
+      principle.style.cssText = 'font-family:var(--body);font-size:14px;font-style:italic;font-weight:400;color:#5e0c18;line-height:1.4';
+      front.append(title, principle);
+      const back = document.createElement('div');
+      back.className = 'flip-face flip-back';
+      back.textContent = '[Placeholder] Details.';
+      inner.append(front, back);
+      card.append(inner);
+      const open = () => openCard(label);
+      card.onclick = open;
+      card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+      boxes.append(card);
+    });
+
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = 'Back';
+    back.style.cssText = 'position:absolute;top:20px;left:20px;background:none;border:2px solid #fdfaf1;color:#fdfaf1;padding:12px 22px;border-radius:3px;font:600 16px var(--body);cursor:pointer';
+    back.onclick = renderThesis;
+
+    const sources = document.createElement('div');
+    sources.style.cssText = 'margin-top:56px;padding-top:20px;border-top:1px solid rgba(253,250,241,.35);font-family:var(--body);font-size:14px;line-height:1.6;opacity:.9';
+    const srcLabel = document.createElement('div');
+    srcLabel.textContent = 'Sources';
+    srcLabel.style.cssText = 'font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;opacity:.85';
+    sources.append(srcLabel);
+    [
+      'Schumann, J. H., & Alfandre, D. (2008). Clinical ethical decision making: the four topics approach. Semin Med Pract, 11(1), 36-42.',
+      'Hope, T. (2004). Medical ethics: A very short introduction. Oxford Oxford University Press -09-23. https://www.veryshortintroductions.com/view/10.1093/actrade/9780192802828.001.0001/actrade-9780192802828'
+    ].forEach(text => {
+      const p = document.createElement('p');
+      p.textContent = text;
+      p.style.cssText = 'margin:0 0 10px;padding-left:20px;text-indent:-20px';
+      sources.append(p);
+    });
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.id = 'quad-next';
+    nextBtn.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;margin:64px 0 0;background:none;border:0;padding:24px 0;cursor:pointer;color:#fdfaf1;opacity:0;pointer-events:none;transition:opacity .8s ease-out';
+    nextBtn.innerHTML = `
+      <span style="position:relative;display:block;max-width:520px;background:#fdfaf1;color:#8c1424;border-radius:48px;padding:28px 34px;font-family:'Abril Fatface',Georgia,serif;font-style:italic;font-size:clamp(22px,3.4vw,32px);line-height:1.25;text-align:center">What if I have to continuously make decisions I don’t want to make?</span>
+      <span style="display:flex;flex-direction:column;align-items:flex-end;width:120px;gap:6px;margin-right:60px">
+        <span style="display:block;width:12px;height:12px;border-radius:50%;background:#fdfaf1"></span>
+        <span style="display:block;width:7px;height:7px;border-radius:50%;background:#fdfaf1;margin-right:10px"></span>
+      </span>
+      <svg viewBox="0 0 200 240" width="150" height="180" fill="none" stroke="#fdfaf1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g transform="rotate(-8 100 60)">
+          <circle cx="100" cy="60" r="28"/>
+          <path d="M72 52 Q76 28 100 30 Q124 28 128 52"/>
+          <circle cx="90" cy="62" r="2.5" fill="#fdfaf1"/>
+          <circle cx="110" cy="62" r="2.5" fill="#fdfaf1"/>
+          <path d="M94 76 Q100 73 106 76"/>
+        </g>
+        <path d="M60 240 L60 120 Q60 98 100 98 Q140 98 140 120 L140 240"/>
+        <path d="M100 98 L86 130 M100 98 L114 130"/>
+        <path d="M84 118 Q84 150 100 150 Q116 150 116 118"/>
+        <circle cx="100" cy="158" r="6"/>
+        <path d="M140 132 Q160 118 124 84"/>
+        <circle cx="120" cy="82" r="6"/>
+      </svg>
+    `;
+    nextBtn.onclick = () => {
+      panel.scrollTop = 0;
+      const page = document.createElement('div');
+      page.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;box-sizing:border-box;overflow-y:auto;background:#fdfaf1;color:#1b2a4e;padding:96px 24px 80px;transform:translateX(100%);transition:transform .8s ease-in-out;font-family:var(--body)';
+      const inner = document.createElement('div');
+      inner.style.cssText = 'max-width:600px;margin:0 auto';
+
+      const intro = document.createElement('p');
+      intro.textContent = 'It’s inevitable that as medical provider you are going to have to make tough calls more than you would like to. That’s why it’s important to return to the basics of prioritizing your work-life balance to prevent burnout and job dissatisfaction.';
+      intro.style.cssText = 'margin:0 0 48px;font-family:var(--display);font-style:italic;font-size:clamp(20px,3vw,26px);line-height:1.5';
+
+      const question = document.createElement('h2');
+      question.textContent = 'How can a medical professional set boundaries between work and life?';
+      question.style.cssText = 'margin:0 0 36px;font-family:var(--display);font-weight:600;font-size:clamp(24px,4vw,34px);line-height:1.25;color:#8c1424';
+
+      const stops = [
+        { title: 'Be intentional in planning out your week/month', sub: 'Ensure to allocate enough time to engage in personal enjoyments.' },
+        { title: 'Rule of 10s', sub: 'Will a tough decision you had to make be on your mind for 10 minutes? 10 hours? Days? Months?' },
+        { title: 'Consider how much time you have left in your career', sub: 'You don’t need to accomplish everything you want to in a matter of a year. Most physicians practice till almost 70 years of age, giving you plenty of time.' },
+        { title: 'Consider work/life balance mentors', sub: 'Having a guide to help you navigate through a difficult process as such can immensely help you organize your life in a more efficient way.' },
+        { title: 'Go back to your purpose', sub: 'Remember why you pursued medicine and what you envisioned your life to be as a provider. Remember the good things that you have already done for many people already.' }
+      ];
+      const trail = document.createElement('div');
+      trail.style.cssText = 'position:relative;display:grid;gap:36px';
+      const line = document.createElement('div');
+      line.style.cssText = 'position:absolute;left:21px;top:22px;bottom:22px;border-left:3px dotted #8c1424';
+      trail.append(line);
+      stops.forEach((st, i) => {
+        const item = document.createElement('div');
+        item.style.cssText = 'position:relative;display:grid;grid-template-columns:45px 1fr;gap:28px;align-items:start';
+        const dot = document.createElement('div');
+        dot.textContent = String(i + 1);
+        dot.style.cssText = 'position:relative;z-index:1;width:45px;height:45px;border-radius:50%;background:#8c1424;color:#fdfaf1;display:grid;place-items:center;font:700 18px var(--body);box-shadow:0 0 0 6px #fdfaf1';
+        const body = document.createElement('div');
+        if (st.title) {
+          const h = document.createElement('p');
+          h.textContent = st.title;
+          h.style.cssText = 'margin:0 0 6px;font-family:var(--body);font-weight:700;font-size:19px;line-height:1.35;color:#8c1424';
+          const sub = document.createElement('p');
+          sub.textContent = st.sub;
+          sub.style.cssText = 'margin:0;font-family:var(--display);font-style:italic;font-size:19px;line-height:1.5';
+          body.append(h, sub);
+        } else {
+          const t = document.createElement('p');
+          t.textContent = st.text;
+          t.style.cssText = 'margin:0;font-family:var(--display);font-style:italic;font-size:19px;line-height:1.5';
+          body.append(t);
+        }
+        item.append(dot, body);
+        trail.append(item);
+      });
+
+      const source = document.createElement('div');
+      source.style.cssText = 'margin-top:56px;padding-top:20px;border-top:1px solid rgba(27,42,78,.25);font-family:var(--body);font-size:14px;line-height:1.6';
+      const srcLabel = document.createElement('div');
+      srcLabel.textContent = 'Source';
+      srcLabel.style.cssText = 'font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;color:#8c1424';
+      const srcText = document.createElement('p');
+      srcText.textContent = 'Chatwal, M. S., Kamal, A. H., & Marron, J. M. (2023). Fear of saying no (FOSNO): Setting boundaries with our patients and ourselves. American Society of Clinical Oncology Educational Book, 43, e390598.';
+      srcText.style.margin = '0';
+      source.append(srcLabel, srcText);
+
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.textContent = 'Back';
+      back.style.cssText = 'position:absolute;top:20px;left:20px;background:none;border:2px solid #8c1424;color:#8c1424;padding:12px 22px;border-radius:3px;font:600 16px var(--body);cursor:pointer';
+      back.onclick = () => {
+        page.style.transform = 'translateX(100%)';
+        wrap.style.transform = 'translateX(0)';
+        setTimeout(() => page.remove(), 850);
+      };
+
+      const pageTitle = document.createElement('h1');
+      pageTitle.textContent = 'How do we do this? Setting Boundaries';
+      pageTitle.style.cssText = 'margin:0 0 28px;font-family:var(--display);font-weight:600;font-size:clamp(32px,5.5vw,48px);line-height:1.15;color:#1b2a4e';
+      inner.append(intro, pageTitle, question, trail, source);
+      const bubble = document.createElement('button');
+      bubble.type = 'button';
+      bubble.textContent = 'What if it upsets me?';
+      bubble.id = 'coping-bubble';
+      bubble.style.cssText = 'position:relative;display:block;margin:56px 0 0 auto;background:#1b2a4e;color:#fdfaf1;border:0;border-radius:28px;padding:16px 22px;font:italic 600 18px var(--display);cursor:pointer;box-shadow:0 8px 20px rgba(27,42,78,.25)';
+      const tail = document.createElement('span');
+      tail.style.cssText = 'position:absolute;right:26px;bottom:-12px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:14px solid #1b2a4e';
+      bubble.append(tail);
+      bubble.onclick = () => {
+        const navy = document.createElement('div');
+        navy.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;box-sizing:border-box;overflow-y:auto;background:#1b2a4e;color:#fdfaf1;padding:96px 24px 96px;transform:translateX(100%);transition:transform .8s ease-in-out;font-family:var(--body)';
+        const navyInner = document.createElement('div');
+        navyInner.style.cssText = 'max-width:680px;margin:0 auto;display:grid;gap:40px';
+
+        const ntitle = document.createElement('h1');
+        ntitle.textContent = 'Coping with Consequential Moral Distress';
+        ntitle.style.cssText = 'margin:0;font-family:var(--display);font-weight:600;font-size:clamp(32px,5.5vw,50px);line-height:1.15';
+
+        const nlead = document.createElement('p');
+        nlead.textContent = 'Moral distress is inevitable in healthcare. No matter the specific position you are in, most medical professionals will face situations that inflict moral distress at one point in their career, especially if you’re making tough ethical decisions frequently. Learning methods to cope with such stress can prove as beneficial.';
+        nlead.style.cssText = 'margin:0;font-size:18px;line-height:1.7';
+
+        const study = document.createElement('p');
+        study.className = 'study';
+        study.textContent = 'A study was conducted in Italy with 105 physicians that were interviewed to see how they felt they personally best dealt with moral distress. The following methods were found to be the most effective.';
+        study.style.cssText = 'margin:0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(18px,2.4vw,22px);line-height:1.55;color:#f7f1e3;opacity:.92';
+
+        const clip = document.createElement('div');
+        clip.className = 'clip';
+        clip.style.cssText = 'position:relative;width:100%;min-height:82vh;background:#b08a5a;border-radius:16px;padding:56px 0 36px;box-shadow:0 20px 50px rgba(0,0,0,.45);box-sizing:border-box';
+        const clamp = document.createElement('div');
+        clamp.style.cssText = 'position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:150px;height:48px;background:#6b7280;border-radius:10px';
+        const paper = document.createElement('div');
+        paper.style.cssText = 'margin:0 28px;min-height:calc(82vh - 110px);background:linear-gradient(to right,transparent 52px,#e07a84 52px,#e07a84 53px,transparent 53px),repeating-linear-gradient(to bottom,#fdfaf1 0px,#fdfaf1 33px,#a9c8e6 33px,#a9c8e6 34px);color:#1b2a4e;border-radius:4px;padding:34px 40px 40px 72px;box-sizing:border-box;display:flex;flex-direction:column;gap:34px';
+        const principles = [
+          ['1. Reframing the situation.', ' Attempt to look at the situation in an entirely new perspective. Reframing the situation in your mind to be positive or good in some way proved to be one of the most effective methods in dealing with moral distress.'],
+          ['2. Modify the situation.', ' Get more people involved. Ask for help from colleagues or try and even change the system if it involves a systematic error.'],
+          ['3. Limit involvement', ' if possible and overwhelming.'],
+          ['4. Meet and share with colleagues', ' about the situation.'],
+          ['5. Withdrawal from the situation.', ' Separate yourself from it completely.']
+        ];
+        principles.forEach((pr, i) => {
+          const item = document.createElement('p');
+          item.className = 'write';
+          item.style.cssText = 'margin:0;font-family:"Patrick Hand",cursive;font-size:clamp(21px,2.6vw,25px);line-height:34px;--d:' + (i * 0.5 + 0.2) + 's';
+          const lead = document.createElement('strong');
+          lead.textContent = pr[0];
+          lead.style.cssText = 'font-weight:900;-webkit-text-stroke:0.9px #1b2a4e';
+          item.append(lead, document.createTextNode(pr[1]));
+          paper.append(item);
+        });
+        const disclaimer = document.createElement('p');
+        disclaimer.textContent = 'Keep in mind that everyone is different. When encountered with one of these situations for the first time, ensure that you are trying several different methods in order to find the one that works best for you.';
+        disclaimer.style.cssText = 'margin:auto 0 0;font-family:"Patrick Hand",cursive;font-size:19px;line-height:34px;font-style:italic';
+        paper.append(disclaimer);
+        clip.append(clamp, paper);
+
+        const nsource = document.createElement('div');
+        nsource.style.cssText = 'margin-top:8px;padding-top:20px;border-top:1px solid rgba(253,250,241,.35);font-size:14px;line-height:1.6';
+        const nsLabel = document.createElement('div');
+        nsLabel.textContent = 'Source';
+        nsLabel.style.cssText = 'font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;opacity:.85';
+        const nsText = document.createElement('p');
+        nsText.textContent = 'Lamiani, G., Montecalvo, M., Luridiana Battistini, C., Borghi, L., Meyer, E. C., & Vegni, E. (2025). Coping with moral distress: A qualitative study exploring psychological strategies used by healthcare professionals. BMC Psychology, 13(1). https://doi.org/10.1186/s40359-025-02926-3';
+        nsText.style.margin = '0';
+        nsource.append(nsLabel, nsText);
+
+        const navyBack = document.createElement('button');
+        navyBack.type = 'button';
+        navyBack.textContent = 'Back';
+        navyBack.style.cssText = 'position:absolute;top:20px;left:20px;background:none;border:2px solid #fdfaf1;color:#fdfaf1;padding:12px 22px;border-radius:3px;font:600 16px var(--body);cursor:pointer';
+        navyBack.onclick = () => {
+          navy.style.transform = 'translateX(100%)';
+          page.style.transform = 'translateX(0)';
+          setTimeout(() => navy.remove(), 850);
+        };
+
+        const nextScreenBtn = document.createElement('button');
+        nextScreenBtn.type = 'button';
+        nextScreenBtn.textContent = 'Next';
+        nextScreenBtn.id = 'concl-next';
+        nextScreenBtn.style.cssText = 'justify-self:end;background:#fdfaf1;color:#1b2a4e;border:0;border-radius:3px;padding:14px 30px;font:600 17px var(--body);cursor:pointer';
+        nextScreenBtn.onclick = () => {
+          navy.scrollTop = 0;
+          const screen = document.createElement('div');
+          screen.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;box-sizing:border-box;overflow-y:auto;background:#1b2a4e;color:#fdfaf1;padding:96px 24px 96px;transform:translateX(100%);transition:transform .8s ease-in-out;font-family:var(--body)';
+          const screenInner = document.createElement('div');
+          screenInner.style.cssText = 'max-width:680px;margin:0 auto;display:grid;gap:36px';
+
+          const conclTitle = document.createElement('h1');
+          conclTitle.textContent = 'Conclusion';
+          conclTitle.style.cssText = 'margin:0;text-align:center;font-family:var(--display);font-weight:600;font-size:clamp(48px,9vw,88px);line-height:1.05';
+          const conclText = document.createElement('p');
+          conclText.textContent = 'It is not only important to be aware of the fact that as aspiring medical professionals that we will be faced with an ethical dilemma eventually, but also to ensure that we are prioritizing protecting our own wellbeing as well. Happy and clear-headed doctors provide the best and most meaningful medical care to patients, even when tough decisions have to be made.';
+          conclText.style.cssText = 'margin:0;font-size:18px;line-height:1.7';
+
+          const practiceBox = document.createElement('button');
+          practiceBox.type = 'button';
+          practiceBox.id = 'practice-box';
+          practiceBox.style.cssText = 'display:grid;gap:10px;text-align:left;background:#fdfaf1;color:#1b2a4e;border:0;border-radius:6px;padding:32px 34px;cursor:pointer;font-family:var(--body);box-shadow:0 12px 30px rgba(0,0,0,.25)';
+          const boxHead = document.createElement('span');
+          boxHead.textContent = 'Practice scenarios';
+          boxHead.style.cssText = 'font-family:var(--display);font-weight:600;font-size:clamp(24px,3.5vw,32px);color:#8c1424';
+          const boxSub = document.createElement('span');
+          boxSub.textContent = 'Ready to put these ideas into practice? Work through 10 scenarios and see how each choice plays out.';
+          boxSub.style.cssText = 'font-size:16px;line-height:1.6';
+          practiceBox.append(boxHead, boxSub);
+
+          const PRACTICE_SCENARIOS = [];
+          PRACTICE_SCENARIOS.push(
+            {
+              title: '',
+              situation: "An emergency physician who is strongly pro-life is put on a case involving an 18 year old female that is experiencing a potentially fatal ectopic pregnancy. The patient wants an abortion if it will save her life but will only accept medical care from a female physician due to past trauma. She is the only female physician available. What should the physician do?",
+              options: [
+                { label: "Accept the case", outcome: "The patient received a life saving abortion and was very grateful for the physician's work." },
+                { label: "Deny the case", outcome: "The patient began to rapidly deteriorate and allowed another physician to perform the life saving abortion." }
+              ]
+            },
+            {
+              title: '',
+              situation: "A 20 year old trauma patient comes in and has completely lost function in both of his kidneys. An 82 year old man is next on the transplant list, has been going through dialysis, and has been waiting 8 months for a new kidney. There is one available kidney in the hospital that is a match for both individuals. Who should get the kidney?",
+              options: [
+                { label: "Give the kidney to the 20 year old", outcome: "The transplant surgery was successful and the 20 year old recovered smoothly and lived. The 82 year old was understanding and eventually got a new kidney within a month and also lived." },
+                { label: "Give the kidney to the 82 year old", outcome: "The transplant surgery was successful, but the 82 year old had complications in recovery and passed away a few months after surgery. The 20 year old remains on dialysis." }
+              ]
+            },
+            {
+              title: '',
+              situation: "You witness a physician strongly violate medical protocols in order to save a patient's life. You are the only person who witnessed this life saving violation and it is documented as a medical mystery as to why the person survived. If it is found out that the physician went against strictly enforced medical protocols and you did not report it after witnessing, you and your colleague could lose your licenses. Do you report it?",
+              options: [
+                { label: "Report your colleague", outcome: "You reported your colleague and hospital committee told you they appreciated your honesty. They did not tell you what they did in response, but you no longer saw this coworker after this incident." },
+                { label: "Leave it be and risk your license", outcome: "A serious complication occured to the patient and they are now in critical condition. Hospital committee is reviewing the case and are finding it suspicious. You and your coworker's licenses may be under review." }
+              ]
+            }
+          );
+          PRACTICE_SCENARIOS.push({
+            title: '',
+            situation: "You are treating a 10-year-old boy who has been in and out of hospitals his entire life for brain cancer. His parents have decided not to continue anymore treatments as the boy has expressed that he is exhausted from them and has been dealing with them his entire life. A new drug is under clinical trial that has had positive results with patients like him and he is a candidate. Possible side effects include nausea, exhaustion, headaches, and memory loss.",
+            options: [
+              { label: "Push the parents to allow him to start the clinical trial", outcome: "The parents are offended that you are pushing them to make a decision their child does not want to engage in and asks to be discharged from your service." },
+              { label: "Allow the child to refrain from treatment and only allow palliative care", outcome: "The parents appreciate that you've let them make the decision and the boy goes home in a few days." }
+            ]
+          });
+          PRACTICE_SCENARIOS.push({
+            title: '',
+            situation: "You are treating an HIV-positive patient and they tell you they do not want you to share their health status with anyone but you because they have not told their partner yet. Their partner then walks into the room and you realize they are also one of your regular patients.",
+            options: [
+              { label: "Tell their partner that your patient and their potential sex partner is HIV-positive", outcome: "The partner is shocked and upset and leaves but not before thanking you for informing them of their condition. You receive a lawsuit for a violation of HIPPA a few weeks later." },
+              { label: "Keep it between your patient and yourself", outcome: "You continue the appointment as normal and your patient thanks you as they are leaving. A few weeks go by and your new patient is their partner and they are newly HIV positive." }
+            ]
+          });
+
+          const scenarioPage = document.createElement('div');
+          scenarioPage.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;box-sizing:border-box;overflow-y:auto;background:#1b2a4e;color:#fdfaf1;padding:0 24px 96px;transform:translateX(100%);transition:transform .8s ease-in-out;font-family:var(--body)';
+          const scenarioInner = document.createElement('div');
+          scenarioInner.style.cssText = 'max-width:680px;margin:0 auto';
+
+          const topBar = document.createElement('div');
+          topBar.style.cssText = 'position:sticky;top:0;z-index:2;background:#1b2a4e;padding:20px 0 14px;display:grid;gap:14px';
+          const scenarioBack = document.createElement('button');
+          scenarioBack.type = 'button';
+          scenarioBack.textContent = 'Back';
+          scenarioBack.style.cssText = 'justify-self:start;background:none;border:2px solid #fdfaf1;color:#fdfaf1;padding:10px 20px;border-radius:3px;font:600 15px var(--body);cursor:pointer';
+          scenarioBack.onclick = () => {
+            scenarioPage.style.transform = 'translateX(100%)';
+            screen.style.transform = 'translateX(0)';
+            setTimeout(() => scenarioPage.remove(), 850);
+          };
+          const tabRow = document.createElement('div');
+          tabRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+          const tabs = PRACTICE_SCENARIOS.map((_, i) => {
+            const t = document.createElement('button');
+            t.type = 'button';
+            t.textContent = String(i + 1);
+            t.style.cssText = 'width:44px;height:40px;border:2px solid #fdfaf1;border-radius:4px 4px 0 0;background:none;color:#fdfaf1;font:700 16px var(--body);cursor:pointer';
+            t.onclick = () => showScenario(i);
+            tabRow.append(t);
+            return t;
+          });
+          topBar.append(scenarioBack, tabRow);
+
+          const cardBox = document.createElement('div');
+          cardBox.style.cssText = 'margin-top:28px';
+          const navRow = document.createElement('div');
+          navRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:32px';
+          const sPrev = document.createElement('button');
+          sPrev.type = 'button';
+          sPrev.textContent = 'Previous';
+          const sNext = document.createElement('button');
+          sNext.type = 'button';
+          sNext.textContent = 'Next';
+          const sCounter = document.createElement('span');
+          sCounter.style.cssText = 'font-size:14px;letter-spacing:.12em;text-transform:uppercase;opacity:.85';
+          [sPrev, sNext].forEach(b => b.style.cssText = 'background:#fdfaf1;color:#1b2a4e;border:0;border-radius:3px;padding:12px 22px;font:600 16px var(--body);cursor:pointer');
+          sPrev.style.background = 'none';
+          sPrev.style.color = '#fdfaf1';
+          sPrev.style.border = '2px solid #fdfaf1';
+          let currentScenario = 0;
+          function showScenario(i) {
+            currentScenario = i;
+            tabs.forEach((t, k) => {
+              t.style.background = k === i ? '#fdfaf1' : 'none';
+              t.style.color = k === i ? '#1b2a4e' : '#fdfaf1';
+            });
+            const sc = PRACTICE_SCENARIOS[i];
+            cardBox.innerHTML = '';
+            const card = document.createElement('div');
+            card.className = 'fade';
+            card.style.cssText = 'display:grid;gap:16px;border:2px solid rgba(253,250,241,.35);border-radius:6px;padding:32px 28px';
+            const num = document.createElement('span');
+            num.textContent = 'Scenario ' + (i + 1) + ' of ' + PRACTICE_SCENARIOS.length;
+            num.style.cssText = 'font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8';
+            const st = document.createElement('h2');
+            st.textContent = sc.title;
+            st.style.cssText = 'margin:0;font-family:var(--display);font-weight:600;font-size:clamp(24px,3.6vw,32px);line-height:1.25';
+            const sit = document.createElement('p');
+            sit.textContent = sc.situation;
+            sit.style.cssText = 'margin:0;font-family:var(--display);font-style:italic;font-size:20px;line-height:1.5';
+            const choices = document.createElement('div');
+            choices.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:12px';
+            const outcome = document.createElement('p');
+            outcome.style.cssText = 'margin:0;font-size:16px;line-height:1.6;padding:14px 16px;border-left:3px solid #fdfaf1;background:rgba(253,250,241,.08);display:none';
+            sc.options.forEach((opt, k) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = opt.label;
+              b.style.cssText = 'background:none;border:2px solid #fdfaf1;color:#fdfaf1;border-radius:4px;padding:16px 12px;font:600 15px var(--body);cursor:pointer;text-align:center';
+              b.onclick = () => {
+                outcome.textContent = opt.outcome;
+                outcome.style.display = 'block';
+                choices.querySelectorAll('button').forEach(x => x.style.background = 'none');
+                b.style.background = 'rgba(253,250,241,.2)';
+              };
+              choices.append(b);
+            });
+            card.append(num, ...(sc.title ? [st] : []), sit, choices, outcome);
+            cardBox.append(card);
+            sCounter.textContent = (i + 1) + ' of ' + PRACTICE_SCENARIOS.length;
+            sPrev.disabled = i === 0;
+            sNext.disabled = i === PRACTICE_SCENARIOS.length - 1;
+            sPrev.style.opacity = i === 0 ? '.4' : '1';
+            sNext.style.opacity = i === PRACTICE_SCENARIOS.length - 1 ? '.4' : '1';
+            scenarioPage.scrollTop = 0;
+          }
+          sPrev.onclick = () => showScenario(currentScenario - 1);
+          sNext.onclick = () => showScenario(currentScenario + 1);
+          navRow.append(sPrev, sCounter, sNext);
+
+          scenarioInner.append(topBar, cardBox, navRow);
+          scenarioPage.append(scenarioInner);
+          showScenario(0);
+
+          practiceBox.onclick = () => {
+            panel.append(scenarioPage);
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              screen.style.transform = 'translateX(-100%)';
+              scenarioPage.style.transform = 'translateX(0)';
+            }));
+          };
+
+          const sketchRow = document.createElement('div');
+          sketchRow.style.cssText = 'display:flex;justify-content:center;flex-wrap:wrap;gap:36px;padding:8px 0';
+          const sketchSvg = [
+            '<svg viewBox="0 0 120 90" width="110" height="82" fill="none" stroke="#f7f1e3" stroke-width="3" stroke-linecap="round"><path d="M30 60 A30 30 0 0 1 90 60"/><path d="M60 14 V22 M28 28 L34 34 M92 28 L86 34 M14 60 H22 M98 60 H106"/><path d="M8 68 H112 M30 78 H90"/></svg>',
+            '<svg viewBox="0 0 120 120" width="110" height="110" fill="none" stroke="#f7f1e3" stroke-width="3" stroke-linejoin="round"><path d="M60 100 C20 70 10 45 25 30 C40 15 55 25 60 38 C65 25 80 15 95 30 C110 45 100 70 60 100 Z"/><path d="M14 62 H40 L48 50 L58 74 L66 58 H106"/></svg>',
+            '<svg viewBox="0 0 120 120" width="110" height="110" fill="none" stroke="#f7f1e3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 50 H84 V80 Q84 100 62 100 H52 Q30 100 30 80 Z"/><path d="M84 60 Q104 60 104 72 Q104 84 84 84"/><path d="M48 40 Q44 30 50 22 M64 40 Q60 30 66 22"/><path d="M20 106 H96"/></svg>',
+            '<svg viewBox="0 0 120 120" width="110" height="110" fill="none" stroke="#f7f1e3" stroke-width="3" stroke-linejoin="round"><path d="M20 30 Q40 22 60 34 Q80 22 100 30 V92 Q80 84 60 96 Q40 84 20 92 Z"/><path d="M60 34 V96"/></svg>',
+            '<svg viewBox="0 0 120 120" width="110" height="110" fill="none" stroke="#f7f1e3" stroke-width="3" stroke-linejoin="round"><circle cx="60" cy="60" r="44"/><path d="M60 22 L70 60 L60 98 L50 60 Z"/><path d="M60 16 V24 M60 96 V104 M16 60 H24 M96 60 H104"/></svg>',
+            '<svg viewBox="0 0 120 120" width="110" height="110" fill="none" stroke="#f7f1e3" stroke-width="3" stroke-linejoin="round"><path d="M60 14 L100 28 V60 Q100 90 60 108 Q20 90 20 60 V28 Z"/><path d="M60 84 C48 76 42 68 46 60 C49 54 56 56 60 62 C64 56 71 54 74 60 C78 68 72 76 60 84 Z"/></svg>'
+          ];
+          sketchSvg.forEach(markup => { const d = document.createElement('div'); d.innerHTML = markup; sketchRow.append(d); });
+
+          const conclToc = document.createElement('button');
+          conclToc.type = 'button';
+          conclToc.textContent = 'Table of contents';
+          conclToc.style.cssText = 'justify-self:center;background:none;border:2px solid #fdfaf1;color:#fdfaf1;padding:12px 22px;border-radius:3px;font:600 16px var(--body);cursor:pointer';
+          conclToc.onclick = openTOC;
+
+          const conclDivider = document.createElement('div');
+          conclDivider.style.cssText = 'height:1px;background:rgba(247,241,227,.45)';
+          screenInner.append(conclTitle, conclText, conclDivider, practiceBox);
+          const screenBack = document.createElement('button');
+          screenBack.type = 'button';
+          screenBack.textContent = 'Back';
+          screenBack.style.cssText = 'position:absolute;top:20px;left:20px;background:none;border:2px solid #fdfaf1;color:#fdfaf1;padding:12px 22px;border-radius:3px;font:600 16px var(--body);cursor:pointer';
+          screenBack.onclick = () => {
+            screen.style.transform = 'translateX(100%)';
+            navy.style.transform = 'translateX(0)';
+            setTimeout(() => screen.remove(), 850);
+          };
+          screen.append(screenInner, screenBack);
+          panel.append(screen);
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            navy.style.transform = 'translateX(-100%)';
+            screen.style.transform = 'translateX(0)';
+          }));
+        };
+        const nextRow = document.createElement('div');
+        nextRow.style.cssText = 'display:grid;justify-items:end';
+        nextRow.append(nextScreenBtn);
+
+        navyInner.append(ntitle, nlead, study, clip, nsource, nextRow);
+        navy.append(navyInner, navyBack);
+
+        const revealIO = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('go');
+              revealIO.unobserve(e.target);
+            }
+          });
+        }, { root: navy, threshold: 0.2 });
+        revealIO.observe(study);
+        revealIO.observe(clip);
+        panel.append(navy);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          page.style.transform = 'translateX(-100%)';
+          navy.style.transform = 'translateX(0)';
+        }));
+      };
+
+      inner.append(bubble);
+      page.append(inner, back);
+      panel.append(page);
+      wrap.style.transition = 'transform .8s ease-in-out';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        wrap.style.transform = 'translateX(-100%)';
+        page.style.transform = 'translateX(0)';
+      }));
+    };
+
+    const checkReveal = () => {
+      const atBottom = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 40;
+      if (sources.getBoundingClientRect().top < window.innerHeight * 0.5 || atBottom) {
+        nextBtn.style.opacity = '1';
+        nextBtn.style.pointerEvents = 'auto';
+        panel.removeEventListener('scroll', checkReveal);
+        window.removeEventListener('scroll', checkReveal);
+      }
+    };
+    panel.addEventListener('scroll', checkReveal, { passive: true });
+    window.addEventListener('scroll', checkReveal, { passive: true });
+
+    wrap.append(textBox, boxes, sources, nextBtn, back);
+    panel.append(wrap);
+
+    const textDone = words.length * 70 + 500;
+    setTimeout(() => { textBox.style.transform = 'translateY(-12vh)'; }, textDone);
+    setTimeout(() => { boxes.style.opacity = '1'; }, textDone + 1800);
+  }
+
+  function renderThesis(){
+    panel.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'min-height:100vh;max-width:640px;margin:0 auto;padding:48px 24px;color:#fdfaf1;display:grid;align-content:center;gap:48px;justify-items:center;text-align:center;overflow:hidden;position:relative';
+    const moving = document.createElement('div');
+    moving.style.cssText = 'display:grid;gap:36px;justify-items:center;transition:transform .9s ease-in';
+    const text = document.createElement('p');
+    text.style.cssText = 'margin:0;font-family:var(--display);font-style:italic;font-size:clamp(24px,4vw,34px);line-height:1.45';
+    THESIS.split(' ').forEach((w, i) => {
+      const sp = document.createElement('span');
+      sp.className = 'tword';
+      sp.style.setProperty('--i', i);
+      sp.textContent = w + ' ';
+      text.append(sp);
+    });
+    const q = document.createElement('button');
+    q.type = 'button';
+    q.className = 'tq';
+    q.id = 'thesis-q';
+    q.textContent = 'HOW DO WE PRACTICE ETHICAL DECISION MAKING?';
+    q.style.cssText = 'background:#fdfaf1;color:#8c1424;border:0;border-radius:3px;padding:14px 24px;font:700 16px var(--body);letter-spacing:.04em;cursor:pointer';
+    q.onclick = () => {
+      q.disabled = true;
+      moving.style.transform = 'translateY(-120vh)';
+      setTimeout(renderNewThesisPage, 900);
+    };
+    moving.append(text, q);
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = 'Back';
+    back.style.cssText = 'position:absolute;top:20px;left:20px;background:none;border:2px solid #fdfaf1;color:#fdfaf1;padding:12px 22px;border-radius:3px;font:600 16px var(--body);cursor:pointer';
+    back.onclick = renderVocab;
+    wrap.append(moving, back);
+    panel.append(wrap);
+  }
+
+  setTimeout(() => {
+    panel.style.overflow = 'auto';
+    panel.style.background = '#8c1424';
+    renderVocab();
+  }, 1300);
+}
+
+
+const TOC_ITEMS = [
+  { key: 'case', label: 'Baby K case' },
+  { key: 'questions', label: 'Opening questions' },
+  { key: 'intro', label: 'Why this matters' },
+  { key: 'study', label: 'Norway study' },
+  { key: 'terms', label: 'Defining terms' },
+  { key: 'thesis', label: 'Thesis' },
+  { key: 'quadrants', label: 'How to practice ethical decision making?' },
+  { key: 'boundaries', label: 'Setting boundaries' },
+  { key: 'coping', label: 'Coping with moral distress' },
+  { key: 'conclusion', label: 'Conclusion' },
+  { key: 'scenarios', label: 'Practice scenarios (1 to 5)' }
+];
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function clickLast(id){
+  const els = document.querySelectorAll('#' + id);
+  const el = els[els.length - 1];
+  if (!el) throw new Error('Missing ' + id);
+  el.click();
+}
+function resetApp(){
+  document.getElementById('overlay-panel')?.remove();
+  document.querySelectorAll('#toc-overlay, .card-overlay').forEach(e => e.remove());
+}
+const CHAINS = {
+  case: async () => { showCase(); },
+  questions: async () => { showIntro(); },
+  intro: async () => { showNext(); },
+  study: async () => { showAfter(); },
+  terms: async () => { showAfter(); clickLast('wow'); await wait(1400); },
+  thesis: async () => { await CHAINS.terms(); clickLast('vocab-thesis'); },
+  quadrants: async () => { await CHAINS.thesis(); clickLast('thesis-q'); await wait(950); },
+  boundaries: async () => { await CHAINS.quadrants(); clickLast('quad-next'); await wait(50); },
+  coping: async () => { await CHAINS.boundaries(); clickLast('coping-bubble'); await wait(50); },
+  conclusion: async () => { await CHAINS.coping(); clickLast('concl-next'); await wait(50); },
+  scenarios: async () => { await CHAINS.conclusion(); clickLast('practice-box'); await wait(50); }
+};
+async function goTo(key){
+  resetApp();
+  try { await CHAINS[key](); } catch (e) { console.error(e); }
+}
+function openTOC(){
+  document.getElementById('toc-overlay')?.remove();
+  const ov = document.createElement('div');
+  ov.id = 'toc-overlay';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:400;background:#1b2a4e;color:#fdfaf1;overflow-y:auto;padding:64px 24px;box-sizing:border-box;font-family:var(--body)';
+  const box = document.createElement('div');
+  box.style.cssText = 'max-width:560px;margin:0 auto;display:grid;gap:14px';
+  const title = document.createElement('h2');
+  title.textContent = 'Table of Contents';
+  title.style.cssText = 'margin:0 0 16px;font-family:var(--display);font-weight:600;font-size:clamp(30px,5vw,44px);text-align:center';
+  box.append(title);
+  TOC_ITEMS.forEach((item, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = (i + 1) + '. ' + item.label;
+    b.style.cssText = 'text-align:left;background:none;border:2px solid #fdfaf1;color:#fdfaf1;padding:16px 20px;border-radius:4px;font:600 17px var(--body);cursor:pointer';
+    b.onclick = () => { ov.remove(); goTo(item.key); };
+    box.append(b);
+  });
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = 'Close';
+  close.style.cssText = 'margin-top:12px;justify-self:center;background:#fdfaf1;color:#1b2a4e;border:0;border-radius:3px;padding:12px 26px;font:600 16px var(--body);cursor:pointer';
+  close.onclick = () => ov.remove();
+  box.append(close);
+  ov.append(box);
+  document.body.append(ov);
+}
+document.getElementById('home-btn').onclick = showCase;
+showCase();
+
+/* Top-right table of contents button, on every page */
+const tocFab = document.createElement('button');
+tocFab.type = 'button';
+tocFab.id = 'toc-fab';
+tocFab.textContent = 'Table of contents';
+tocFab.style.cssText = 'position:fixed;top:18px;right:18px;z-index:350;background:#fdfaf1;color:#1b2a4e;border:2px solid #1b2a4e;border-radius:3px;padding:10px 16px;font:600 14px var(--body);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)';
+tocFab.onclick = openTOC;
+document.body.append(tocFab);
+
+/* Opening splash: large title, subtext appears, then the title moves to its place in the header */
+(function startSplash(){
+  const brand = document.getElementById('home-btn');
+  const splash = document.createElement('div');
+  splash.style.cssText = 'position:fixed;inset:0;z-index:450;background:#fdfaf1;transition:background 1.4s ease-in-out;pointer-events:none';
+  const title = document.createElement('h1');
+  title.textContent = 'Ethics Rx';
+  title.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;font-family:var(--display);font-weight:600;font-size:clamp(64px,14vw,150px);line-height:1;color:#1b2a4e;white-space:nowrap;opacity:0;transition:all 1.4s ease-in-out';
+  const sub = document.createElement('p');
+  sub.style.cssText = 'position:fixed;left:50%;top:calc(50% + 100px);transform:translateX(-50%);width:min(90vw,640px);margin:0;text-align:center;font-family:var(--body);font-style:italic;font-size:clamp(17px,2.4vw,21px);line-height:1.6;color:#5e0c18;transition:opacity .6s ease-out';
+  const subWords = 'Beginning to think of medical ethics and its relationship to the practice of medicine for premed students'.split(' ');
+  subWords.forEach((w, i) => {
+    const sp = document.createElement('span');
+    sp.className = 'tword';
+    sp.style.setProperty('--i', i);
+    sp.textContent = w + ' ';
+    sub.append(sp);
+  });
+  splash.append(title, sub);
+  const svgOpen = '<svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" stroke="#1b2a4e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">';
+  const decorItems = [
+    { pos: 'top:12%;left:8%', svg: svgOpen + '<path d="M30 15 V50 Q30 80 60 80 Q90 80 90 50 V15"/><circle cx="30" cy="12" r="4"/><circle cx="90" cy="12" r="4"/><path d="M60 80 V88"/><circle cx="60" cy="98" r="9"/></svg>' },
+    { pos: 'top:14%;right:9%', svg: svgOpen + '<path d="M60 100 C20 70 10 45 25 30 C40 15 55 25 60 38 C65 25 80 15 95 30 C110 45 100 70 60 100 Z"/><path d="M14 62 H40 L48 50 L58 74 L66 58 H106"/></svg>' },
+    { pos: 'bottom:16%;left:10%', svg: svgOpen + '<path d="M60 20 V100 M40 100 H80 M25 35 H95"/><path d="M25 35 L15 60 M25 35 L35 60 M15 60 Q25 74 35 60 M95 35 L85 60 M95 35 L105 60 M85 60 Q95 74 105 60"/></svg>' },
+    { pos: 'bottom:12%;right:12%', svg: svgOpen + '<rect x="20" y="48" width="80" height="26" rx="13" transform="rotate(-30 60 60)"/><path d="M60 48 V74" transform="rotate(-30 60 60)"/></svg>' },
+    { pos: 'top:46%;left:3%', svg: svgOpen + '<rect x="28" y="22" width="64" height="84" rx="6"/><rect x="46" y="14" width="28" height="14" rx="4"/><path d="M42 50 H78 M42 66 H78 M42 82 H66"/></svg>' },
+    { pos: 'top:44%;right:4%', svg: svgOpen + '<path d="M45 15 H75 V45 H105 V75 H75 V105 H45 V75 H15 V45 H45 Z"/></svg>' }
+  ];
+  decorItems.forEach((d, i) => {
+    const el = document.createElement('div');
+    el.className = 'decor';
+    el.style.cssText = 'position:fixed;' + d.pos + ';width:clamp(48px,7vw,86px);height:clamp(48px,7vw,86px);opacity:0;transition:opacity 1s ease-out ' + (0.2 + i * 0.25) + 's';
+    el.innerHTML = d.svg;
+    splash.append(el);
+  });
+  document.body.append(splash);
+  requestAnimationFrame(() => requestAnimationFrame(() => { splash.querySelectorAll('.decor').forEach(e => e.style.opacity = '0.85'); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { title.style.opacity = '1'; }));
+
+  const subDone = subWords.length * 70 + 600 + 3000;
+  setTimeout(() => {
+    const r = brand.getBoundingClientRect();
+    sub.style.opacity = '0';
+    splash.querySelectorAll('.decor').forEach(e => e.style.opacity = '0');
+    title.style.left = r.left + 'px';
+    title.style.top = r.top + 'px';
+    title.style.transform = 'none';
+    title.style.fontSize = '20px';
+    splash.style.background = 'transparent';
+  }, subDone);
+  setTimeout(() => splash.remove(), subDone + 1600);
+})();
+</script>
+
+</body></html>
